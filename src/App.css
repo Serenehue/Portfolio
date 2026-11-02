@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
@@ -93,6 +92,7 @@ button, input, textarea {
     opacity: .18;
     transform: scale(.8);
   }
+
   50% {
     opacity: .9;
     transform: scale(1.8);
@@ -256,7 +256,9 @@ button, input, textarea {
 }
 
 @keyframes floatMoon {
-  50% { transform: translateY(-9px); }
+  50% {
+    transform: translateY(-9px);
+  }
 }
 
 /* SECTION COMMON */
@@ -917,5 +919,523 @@ button, input, textarea {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* PROJECT PREVIEW MOCKUPS */
+
+/* Zenith dashboard */
+
+.project-preview.green {
+  background: #dce6d4;
+  color: #294b32;
+  padding: 13px;
+}
+
+.zenith-mockup {
+  width: 100%;
+  height: 100%;
+  min-height: 175px;
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  background: #f8f7f0;
+  border-radius: 5px;
+  overflow: hidden;
+  color: #304936;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.mock-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 13px 8px;
+  background: #e9eee3;
+}
+
+.mock-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.mock-nav {
+  font-size: 7px;
+  color: #829080;
+}
+
+.mock-nav.active {
+  color: #355b3d;
+  font-weight: 700;
+}
+
+.mock-main {
+  padding: 13px 15px;
+}
+
+.mock-topline {
+  display: flex;
+  justify-content: space-between;
+  font-size: 6px;
+  letter-spacing: 1px;
+  color: #829080;
+}
+
+.mock-main h4 {
+  margin-top: 9px;
+  font-size: 15px;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.mock-subtitle {
+  margin-top: 2px;
+  font-size: 7px;
+  color: #8b9685;
+}
+
+.mock-progress-card {
+  margin-top: 10px;
+  padding: 8px;
+  background: white;
+  border: 1px solid #e5e9df;
+  border-radius: 5px;
+}
+
+.mock-progress-card > div:first-child,
+.booknest-progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mock-progress-card span {
+  font-size: 7px;
+}
+
+.mock-progress-card strong {
+  font-size: 10px;
+}
+
+.mock-progress-track,
+.booknest-track {
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: #e8ebdf;
+  overflow: hidden;
+}
+
+.mock-progress-track span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  background: #729477;
+}
+
+.mock-progress-card small {
+  display: block;
+  margin-top: 5px;
+  font-size: 6px;
+  color: #899487;
+}
+
+.mock-task-heading {
+  margin: 10px 0 5px;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.mock-task {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid #edf0e9;
+  font-size: 7px;
+}
+
+.mock-task small {
+  margin-left: auto;
+  color: #8c9988;
+  font-size: 6px;
+}
+
+.mock-check,
+.mock-empty-check {
+  width: 9px;
+  height: 9px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #78927a;
+  border-radius: 3px;
+  font-size: 7px;
+}
+
+.mock-check {
+  color: white;
+  background: #78927a;
+}
+
+.mock-empty-check {
+  border-color: #c5cdbf;
+}
+
+/* BookNest reading dashboard */
+
+.project-preview.terracotta {
+  background: #ead8c8;
+  color: #694634;
+  padding: 17px;
+}
+
+.booknest-mockup {
+  width: 100%;
+  min-height: 175px;
+  padding: 13px 17px;
+  background: #f8eee3;
+  border-radius: 5px;
+  color: #694634;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.booknest-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.booknest-label {
+  font-size: 6px;
+  letter-spacing: 1.5px;
+  color: #a17d65;
+}
+
+.booknest-heading h4 {
+  margin-top: 2px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.booknest-heading h4 span {
+  color: #bd8666;
+}
+
+.booknest-sparkle {
+  font-size: 19px;
+  color: #bd8666;
+}
+
+.booknest-subtitle {
+  margin-top: 2px;
+  color: #a17d65;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  font-style: italic;
+}
+
+.book-shelf {
+  display: flex;
+  align-items: end;
+  gap: 9px;
+  margin-top: 12px;
+  padding-bottom: 7px;
+  border-bottom: 3px solid #c8a88d;
+}
+
+.mock-book {
+  width: 43px;
+  height: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  text-align: center;
+  box-shadow: 2px 3px 5px rgba(70, 40, 25, .15);
+}
+
+.mock-book span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.book-one {
+  background: #a66e54;
+  color: #f8e9d7;
+}
+
+.book-two {
+  height: 68px;
+  background: #526b59;
+  color: #f3e8d5;
+}
+
+.book-three {
+  background: #d2ad79;
+  color: #593e2c;
+}
+
+.booknest-progress {
+  margin-top: 9px;
+}
+
+.booknest-progress span {
+  font-size: 6px;
+  letter-spacing: .8px;
+  color: #a17d65;
+}
+
+.booknest-progress strong {
+  font-size: 9px;
+}
+
+.booknest-track {
+  background: #ead9c8;
+}
+
+.booknest-track span {
+  display: block;
+  width: 68%;
+  height: 100%;
+  background: #b77f61;
+}
+
+/* PREMIUM CERTIFICATE THUMBNAILS */
+
+.certificate-art {
+  min-height: 150px;
+  padding: 9px;
+  border-radius: 7px;
+}
+
+.certificate-art.red {
+  background: #72283a;
+}
+
+.certificate-art.blue {
+  background: #244c70;
+}
+
+.certificate-inner {
+  width: 100%;
+  min-height: 132px;
+  padding: 12px 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  outline: 1px solid rgba(255, 255, 255, .2);
+  outline-offset: -5px;
+  color: #fff4e8;
+}
+
+.certificate-kicker {
+  font-size: 6px;
+  letter-spacing: 1.4px;
+  opacity: .8;
+}
+
+.certificate-inner svg {
+  margin-top: 3px;
+  color: #eac99b;
+}
+
+.certificate-inner strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.certificate-art-course {
+  max-width: 150px;
+  font-size: 6px;
+  line-height: 1.6;
+  letter-spacing: .8px;
+}
+
+.certificate-art-seal {
+  color: #eac99b;
+  font-size: 12px;
+}
+
+.certificate-inner small {
+  font-size: 7px;
+  letter-spacing: 1px;
+  opacity: .8;
+}
+
+/* FLOATING CLOUDS ACROSS THE ENTIRE PORTFOLIO */
+
+.portfolio {
+  --cloud-color: rgba(238, 205, 177, 0.12);
+  --cloud-highlight: rgba(255, 229, 204, 0.10);
+}
+
+.portfolio.light {
+  --cloud-color: rgba(173, 112, 75, 0.10);
+  --cloud-highlight: rgba(255, 255, 255, 0.38);
+}
+
+/* Cloud layer: above the background, behind all page content */
+
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.portfolio .hero,
+.portfolio .section,
+.portfolio .quote-section,
+.portfolio .footer {
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio .navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.floating-cloud {
+  position: absolute;
+  display: block;
+  width: 230px;
+  height: 66px;
+  border-radius: 60px;
+  background: var(--cloud-color);
+  filter: blur(14px);
+  opacity: 0.95;
+  pointer-events: none;
+  will-change: transform;
+  animation-name: cloudDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.floating-cloud::before,
+.floating-cloud::after {
+  content: "";
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: var(--cloud-highlight);
+  filter: blur(7px);
+}
+
+.floating-cloud::before {
+  width: 105px;
+  height: 85px;
+  left: 28px;
+  top: -34px;
+}
+
+.floating-cloud::after {
+  width: 125px;
+  height: 78px;
+  right: 22px;
+  top: -24px;
+}
+
+/* Cloud positions and individual movement speeds */
+
+.cloud-1 {
+  top: 7%;
+  left: 3%;
+  animation-duration: 22s;
+}
+
+.cloud-2 {
+  top: 19%;
+  right: 5%;
+  animation-duration: 28s;
+  animation-delay: -9s;
+}
+
+.cloud-3 {
+  top: 32%;
+  left: 11%;
+  animation-duration: 19s;
+  animation-delay: -5s;
+}
+
+.cloud-4 {
+  top: 45%;
+  right: 2%;
+  animation-duration: 25s;
+  animation-delay: -13s;
+}
+
+.cloud-5 {
+  top: 59%;
+  left: 4%;
+  animation-duration: 21s;
+  animation-delay: -8s;
+}
+
+.cloud-6 {
+  top: 71%;
+  right: 10%;
+  animation-duration: 29s;
+  animation-delay: -16s;
+}
+
+.cloud-7 {
+  top: 83%;
+  left: 13%;
+  animation-duration: 23s;
+  animation-delay: -11s;
+}
+
+.cloud-8 {
+  top: 94%;
+  right: 4%;
+  animation-duration: 20s;
+  animation-delay: -6s;
+}
+
+@keyframes cloudDrift {
+  from {
+    transform: translate3d(-100px, 0, 0);
+  }
+
+  to {
+    transform: translate3d(110px, 0, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .floating-cloud {
+    width: 155px;
+    height: 48px;
+    filter: blur(12px);
+  }
+
+  .floating-cloud::before {
+    width: 72px;
+    height: 62px;
+    top: -25px;
+  }
+
+  .floating-cloud::after {
+    width: 82px;
+    height: 56px;
+    top: -18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-cloud {
+    animation: none;
   }
 }

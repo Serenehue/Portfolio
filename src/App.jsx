@@ -21,7 +21,7 @@ const projects = [
     tags: ["React", "JavaScript", "Python", "Flask", "SQLite"],
     color: "green",
     github: "https://github.com/Serenehue/zenith-lite",
-    demo: "https://overwhelm-alpha.vercel.app/",
+    demo: "https://zenith-2-0.onrender.com",
   },
   {
     name: "BookNest",
@@ -95,6 +95,11 @@ function App() {
 
   return (
     <main className={`portfolio ${theme}`}>
+      <div className="cloud-layer" aria-hidden="true">
+  {Array.from({ length: 8 }, (_, i) => (
+    <span className={`floating-cloud cloud-${i + 1}`} key={i} />
+  ))}
+</div>
 
       {/* Animated star background */}
       <div className="starfield" aria-hidden="true">
@@ -192,9 +197,11 @@ function App() {
           </p>
 
           <p>
-            Currently exploring full-stack development,
-            data structures and algorithms, and building
-            projects that combine creativity with technology.
+              I enjoy taking ideas from concept to implementation,
+              exploring new technologies and building projects that
+              combine thoughtful design with practical functionality.
+             Currently, I'm strengthening my knowledge of full-stack
+             development, Java, Python and data structures.
           </p>
 
           <div className="interest-tags">
@@ -235,15 +242,88 @@ function App() {
         <div className="project-list">
           {projects.map((project, index) => (
             <article className="project-row" key={project.name}>
-              <div className={`project-preview ${project.color}`}>
-                <span className="preview-plus">✧</span>
-                <span className="preview-name">
-                  {project.name === "Zenith" ? "zenith." : "booknest."}
-                </span>
-                <span className="preview-index">
-                  0{index + 1}
-                </span>
-              </div>
+            <div className={`project-preview ${project.color}`}>
+  {project.name === "Zenith" ? (
+    <div className="zenith-mockup">
+      <div className="mock-sidebar">
+        <span className="mock-brand">zenith.</span>
+        <span className="mock-nav active">Overview</span>
+        <span className="mock-nav">My tasks</span>
+        <span className="mock-nav">Habits</span>
+        <span className="mock-nav">Projects</span>
+      </div>
+
+      <div className="mock-main">
+        <div className="mock-topline">
+          <span>YOUR WORKSPACE</span>
+          <span>✧</span>
+        </div>
+
+        <h4>Good morning!</h4>
+        <p className="mock-subtitle">Here's your daily overview.</p>
+
+        <div className="mock-progress-card">
+          <div>
+            <span>Daily progress</span>
+            <strong>75%</strong>
+          </div>
+          <div className="mock-progress-track">
+            <span />
+          </div>
+          <small>You're doing great today.</small>
+        </div>
+
+        <div className="mock-task-heading">Today's tasks</div>
+        <div className="mock-task">
+          <span className="mock-check">✓</span>
+          <span>Study session</span>
+          <small>Done</small>
+        </div>
+        <div className="mock-task">
+          <span className="mock-empty-check" />
+          <span>Work on project</span>
+          <small>To do</small>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div className="booknest-mockup">
+      <div className="booknest-heading">
+        <div>
+          <span className="booknest-label">YOUR READING CORNER</span>
+          <h4>booknest<span>.</span></h4>
+        </div>
+        <span className="booknest-sparkle">✳</span>
+      </div>
+
+      <p className="booknest-subtitle">A little world between the pages.</p>
+
+      <div className="book-shelf">
+        <div className="mock-book book-one">
+          <span>THE<br />ART OF<br />SLOW LIVING</span>
+        </div>
+        <div className="mock-book book-two">
+          <span>THE<br />MIDNIGHT<br />LIBRARY</span>
+        </div>
+        <div className="mock-book book-three">
+          <span>ATOMIC<br />HABITS</span>
+        </div>
+      </div>
+
+      <div className="booknest-progress">
+        <div>
+          <span>YOUR READING JOURNEY</span>
+          <strong>68%</strong>
+        </div>
+        <div className="booknest-track">
+          <span />
+        </div>
+      </div>
+    </div>
+  )}
+
+  <span className="preview-index">0{index + 1}</span>
+</div>
 
               <div className="project-description">
                 <span className="project-category">
@@ -339,10 +419,28 @@ function App() {
           {certificates.map((certificate, index) => (
             <article className="certificate-row" key={certificate.name}>
               <div className={`certificate-art ${certificate.color}`}>
-                <Sparkles size={21} />
-                <span>{certificate.provider.split(" · ")[0]}</span>
-                <small>CERTIFICATE</small>
-              </div>
+  <div className="certificate-inner">
+    <span className="certificate-kicker">
+      CERTIFICATE OF COMPLETION
+    </span>
+
+    <Sparkles size={20} />
+
+    <strong>
+      {certificate.color === "red" ? "CS50x" : "Google"}
+    </strong>
+
+    <span className="certificate-art-course">
+      {certificate.color === "red"
+        ? "INTRODUCTION TO COMPUTER SCIENCE"
+        : "INTRODUCTION TO PYTHON"}
+    </span>
+
+    <span className="certificate-art-seal">✦</span>
+
+    <small>{certificate.year}</small>
+  </div>
+</div>
 
               <div className="certificate-info">
                 <span className="certificate-provider">
@@ -436,7 +534,7 @@ function App() {
       {/* Footer */}
       <footer className="footer">
         <a href="#home" className="footer-brand">
-          Swetha Satheesh<span>.</span>
+          Swetha <span>.</span>
         </a>
 
         <span>DESIGNED WITH INTENTION. BUILT WITH CODE.</span>
