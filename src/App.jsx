@@ -100,6 +100,7 @@ const certificates = [
       "An introduction to computer science covering algorithms, programming fundamentals, data structures and software development.",
     color: "red",
     year: "2026",
+    image: "cs50x.png",
     file: "/certificates/cs50x.pdf",
   },
   {
@@ -109,6 +110,7 @@ const certificates = [
       "A foundation in Python programming, covering syntax, data types, control flow and practical programming concepts.",
     color: "blue",
     year: "2026",
+    image: "google-python.png",
     file: "/certificates/google-python.pdf",
   },
   {
@@ -119,6 +121,7 @@ const certificates = [
     color: "gold",
     year: "2026",
     distinction: "ELITE + SILVER · 80/100",
+    image: "nptel-python.png",
     file: "/certificates/nptel-python.pdf",
   },
 ];
@@ -145,6 +148,7 @@ function ZenithPreview() {
         </div>
 
         <h4>Good morning!</h4>
+
         <p className="mock-subtitle">
           Here's your daily overview.
         </p>
@@ -320,6 +324,7 @@ function BloodLinkPreview() {
         <span className="bloodlink-logo">
           <span>♥</span> BloodLink
         </span>
+
         <span className="bloodlink-menu">☰</span>
       </div>
 
@@ -828,59 +833,66 @@ function App() {
           </h2>
         </div>
 
-       
-         
-<div className="certificate-list">
-  {certificates.map((certificate, index) => (
-    <article
-      className="certificate-row reveal-on-scroll"
-      key={certificate.name}
-      style={{ transitionDelay: `${index * 100}ms` }}
-    >
-      <div className={`certificate-art certificate-pdf ${certificate.color}`}>
-        <iframe
-          src={`${certificate.file}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-          title={`${certificate.name} certificate`}
-          tabIndex={-1}
-        />
-      </div>
+        <div className="certificate-list">
+          {certificates.map((certificate, index) => (
+            <article
+              className="certificate-row reveal-on-scroll"
+              key={certificate.name}
+              style={{ transitionDelay: `${index * 100}ms` }}
+            >
+              {/* CERTIFICATE IMAGE */}
+              <a
+                className={`certificate-art certificate-pdf ${certificate.color}`}
+                href={certificate.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${certificate.name} certificate`}
+              >
+                <img
+                  src={`/certificates/${certificate.image}`}
+                  alt={`${certificate.name} certificate`}
+                  className="certificate-thumbnail"
+                  loading="lazy"
+                />
+              </a>
 
-      <div className="certificate-info">
-        <span className="certificate-provider">
-          {certificate.provider}
-        </span>
+              {/* CERTIFICATE INFORMATION */}
+              <div className="certificate-info">
+                <span className="certificate-provider">
+                  {certificate.provider}
+                </span>
 
-        <h3>{certificate.name}</h3>
+                <h3>{certificate.name}</h3>
 
-        <p>{certificate.description}</p>
+                <p>{certificate.description}</p>
 
-        {certificate.distinction && (
-          <span className="certificate-distinction">
-            {certificate.distinction}
-          </span>
-        )}
+                {certificate.distinction && (
+                  <span className="certificate-distinction">
+                    {certificate.distinction}
+                  </span>
+                )}
 
-        <span className="certificate-year">
-          Issued {certificate.year}
-        </span>
+                <span className="certificate-year">
+                  Issued {certificate.year}
+                </span>
 
-        <a
-          className="certificate-view-link"
-          href={certificate.file}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View full certificate <ArrowUpRight size={14} />
-        </a>
-      </div>
+                <a
+                  className="certificate-view-link"
+                  href={certificate.file}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Full Certificate
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
 
-      <span className="certificate-number">
-        0{index + 1}
-      </span>
-    </article>
-  ))}
-</div>
-
+              <span className="certificate-number">
+                0{index + 1}
+              </span>
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* CONTACT */}

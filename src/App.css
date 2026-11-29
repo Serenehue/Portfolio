@@ -2458,3 +2458,72 @@ button, input, textarea {
     font-size: 21px;
   }
 }
+
+/* ============================================
+   CERTIFICATE IMAGE PREVIEWS
+============================================ */
+
+.certificate-pdf {
+  position: relative;
+  width: 100%;
+  height: 245px;
+  min-height: 0;
+  aspect-ratio: auto;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f5eee8;
+  text-decoration: none;
+}
+
+.certificate-thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  transition: transform 0.35s ease;
+}
+
+.certificate-pdf:hover .certificate-thumbnail {
+  transform: scale(1.025);
+}
+
+.certificate-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.certificate-view-link:hover {
+  opacity: 0.75;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 850px) {
+  .certificate-pdf {
+    height: 210px;
+  }
+}
+
+@media (max-width: 600px) {
+  .certificate-pdf {
+    height: 220px;
+  }
+
+  .certificate-thumbnail {
+    object-fit: contain;
+  }
+}
