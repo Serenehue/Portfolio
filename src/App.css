@@ -1565,3 +1565,896 @@ button, input, textarea {
 .pace-mock-schedule i:nth-child(3) {
   background: #ded4e8;
 }
+/* ============================================
+   PORTFOLIO ANIMATIONS
+============================================ */
+
+/* Scroll reveal */
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered project animations */
+
+.project-row.reveal-on-scroll:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.project-row.reveal-on-scroll:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.project-row.reveal-on-scroll:nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+/* Staggered certificate animations */
+
+.certificate-row.reveal-on-scroll:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.certificate-row.reveal-on-scroll:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+/* Hero entrance */
+
+.hero-eyebrow,
+.hero h1,
+.hero > p,
+.hero-bottom {
+  animation: heroRise 0.85s both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hero h1 {
+  animation-delay: 0.12s;
+}
+
+.hero > p {
+  animation-delay: 0.24s;
+}
+
+.hero-bottom {
+  animation-delay: 0.38s;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   HOVER INTERACTIONS
+============================================ */
+
+.project-row,
+.certificate-row,
+.stat-card,
+.skill-column {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.project-row:hover,
+.certificate-row:hover,
+.stat-card:hover {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.13);
+}
+
+.project-preview {
+  transition: transform 0.5s ease;
+}
+
+.project-row:hover .project-preview {
+  transform: scale(0.985);
+}
+
+.project-arrow {
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.project-row:hover .project-arrow {
+  transform: rotate(45deg);
+  background: var(--surface);
+}
+
+.certificate-art {
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+.certificate-row:hover .certificate-art {
+  transform: translateY(-3px);
+  filter: saturate(1.08);
+}
+
+.theme-toggle {
+  transition:
+    transform 0.35s ease,
+    background 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(25deg);
+}
+
+/* ============================================
+   BLOODLINK PROJECT PREVIEW
+============================================ */
+
+.project-preview.bloodlink {
+  padding: 12px;
+  color: #fff1e9;
+  background: #541d2b;
+}
+
+.bloodlink-mockup {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 175px;
+  height: 100%;
+  overflow: hidden;
+  padding: 13px 16px;
+  border-radius: 5px;
+  color: #54202b;
+  background: linear-gradient(
+    135deg,
+    #fff4ec 0%,
+    #f1d9d1 100%
+  );
+  font-family: "DM Sans", sans-serif;
+}
+
+.bloodlink-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bloodlink-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #9d3047;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bloodlink-status {
+  color: #9a6c70;
+  font-size: 5px;
+  letter-spacing: 1px;
+}
+
+.bloodlink-content {
+  position: relative;
+  z-index: 2;
+  margin-top: 13px;
+}
+
+.bloodlink-kicker {
+  color: #a64c5d;
+  font-size: 5px;
+  letter-spacing: 1.5px;
+}
+
+.bloodlink-content > strong {
+  display: block;
+  margin-top: 4px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 0.9;
+}
+
+.bloodlink-content > p {
+  margin-top: 6px;
+  color: #946d70;
+  font-size: 6px;
+}
+
+.bloodlink-stats {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.bloodlink-stats span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #986c70;
+  font-size: 5px;
+  letter-spacing: 0.5px;
+}
+
+.bloodlink-stats b {
+  color: #9d3047;
+  font-size: 10px;
+}
+
+.bloodlink-orbit {
+  position: absolute;
+  z-index: 1;
+  right: -22px;
+  border: 1px solid rgba(157, 48, 71, 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bloodlink-orbit-one {
+  top: 26px;
+  width: 112px;
+  height: 112px;
+}
+
+.bloodlink-orbit-two {
+  top: 45px;
+  right: -3px;
+  width: 74px;
+  height: 74px;
+}
+
+/* ============================================
+   NPTEL CERTIFICATE
+============================================ */
+
+.certificate-art.gold {
+  background: linear-gradient(
+    135deg,
+    #80602c,
+    #b28a45
+  );
+}
+
+.certificate-art.gold .certificate-inner {
+  border-color: rgba(255, 244, 214, 0.65);
+  color: #fff7e5;
+}
+
+.certificate-art.gold .certificate-inner svg,
+.certificate-art.gold .certificate-art-seal {
+  color: #f6dfaa;
+}
+
+.certificate-distinction {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   RESPONSIVE ANIMATIONS
+============================================ */
+
+@media (max-width: 600px) {
+  .bloodlink-mockup {
+    min-height: 145px;
+  }
+
+  .bloodlink-content > strong {
+    font-size: 23px;
+  }
+
+  .reveal-on-scroll {
+    transform: translateY(16px);
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-eyebrow,
+  .hero h1,
+  .hero > p,
+  .hero-bottom {
+    animation: none;
+  }
+
+  .project-row,
+  .certificate-row,
+  .stat-card,
+  .skill-column,
+  .project-preview,
+  .project-arrow,
+  .certificate-art,
+  .theme-toggle {
+    transition: none;
+  }
+}
+
+/* =========================================
+   SCROLL PROGRESS
+========================================= */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 9px var(--accent);
+  transition: width 0.08s linear;
+}
+
+/* =========================================
+   ACTIVE NAVIGATION
+========================================= */
+
+.navbar nav a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: var(--accent);
+}
+
+.navbar nav a.active::after,
+.navbar nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s ease;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   HERO ENTRANCE
+========================================= */
+
+.hero-eyebrow {
+  animation: heroFade 0.8s ease both;
+}
+
+.hero h1 {
+  animation: heroFade 1s ease 0.15s both;
+}
+
+.hero > p {
+  animation: heroFade 1s ease 0.3s both;
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   PROJECT HOVER EFFECT
+========================================= */
+
+.project-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(215, 149, 108, 0.09),
+      transparent 65%
+    );
+  transition: opacity 0.35s ease;
+}
+
+.project-row:hover::before {
+  opacity: 1;
+}
+
+.project-description,
+.project-preview,
+.project-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.project-actions a,
+.contact-link,
+.footer a {
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.project-actions a:hover,
+.contact-link:hover {
+  transform: translateY(-2px);
+  color: var(--accent);
+}
+
+/* =========================================
+   BLOODLINK PREVIEW
+========================================= */
+
+.project-preview.bloodlink {
+  padding: 13px;
+  background: #f1e5df;
+  color: #6f2432;
+}
+
+.bloodlink-mockup {
+  width: 100%;
+  min-height: 175px;
+  height: 100%;
+  padding: 14px 17px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 5px;
+  background: #fff9f5;
+  color: #702637;
+  font-family: "DM Sans", sans-serif;
+  overflow: hidden;
+}
+
+.bloodlink-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bloodlink-logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bloodlink-logo span {
+  color: #b73d50;
+}
+
+.bloodlink-menu {
+  font-size: 13px;
+}
+
+.bloodlink-content {
+  padding: 5px 0;
+}
+
+.bloodlink-kicker {
+  font-size: 6px;
+  letter-spacing: 1.5px;
+  color: #a77b79;
+}
+
+.bloodlink-content h4 {
+  margin-top: 6px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  line-height: 0.95;
+  color: #6f2432;
+}
+
+.bloodlink-content h4 span {
+  color: #b73d50;
+}
+
+.bloodlink-content p {
+  margin-top: 7px;
+  font-size: 7px;
+  color: #987b78;
+}
+
+.bloodlink-button {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 6px 10px;
+  border-radius: 3px;
+  background: #a9364c;
+  color: white;
+  font-size: 7px;
+}
+
+.bloodlink-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid #ead9d3;
+  color: #a77b79;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   NPTEL CERTIFICATE
+========================================= */
+
+.certificate-art.gold {
+  background: linear-gradient(
+    135deg,
+    #94713b,
+    #c7a66a
+  );
+}
+
+.certificate-distinction {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--accent);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   FLOATING MOON
+========================================= */
+
+.floating-moon {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.floating-moon:hover {
+  transform: translateY(-5px) rotate(-15deg);
+  box-shadow: 0 5px 20px rgba(215, 149, 108, 0.2);
+}
+
+/* =========================================
+   RESPONSIVE REFINEMENTS
+========================================= */
+
+@media (max-width: 600px) {
+  .reveal-on-scroll {
+    transform: translateY(18px);
+  }
+
+  .bloodlink-mockup {
+    min-height: 145px;
+  }
+
+  .bloodlink-content h4 {
+    font-size: 21px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-fill,
+  .navbar nav a::after,
+  .floating-moon,
+  .project-row::before,
+  .reveal-on-scroll {
+    transition: none;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-eyebrow,
+  .hero h1,
+  .hero > p {
+    animation: none;
+  }
+}
+
+.certificate-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.certificate-view-link:hover {
+  opacity: 0.75;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   ACTUAL CERTIFICATE PDF PREVIEWS
+============================================ */
+
+.certificate-pdf {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  min-height: 220px;
+  aspect-ratio: 4 / 3;
+  background: #f5eee8;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.certificate-pdf iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  border: 0;
+  background: #f5eee8;
+  pointer-events: none;
+}
+
+.certificate-preview-overlay {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px;
+  color: #fff;
+  background: linear-gradient(
+    transparent,
+    rgba(30, 20, 17, 0.78)
+  );
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.certificate-pdf:hover .certificate-preview-overlay {
+  opacity: 1;
+}
+
+.certificate-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.certificate-view-link:hover {
+  opacity: 0.75;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .certificate-pdf {
+    min-height: 180px;
+  }
+
+  .certificate-pdf iframe {
+    min-height: 180px;
+  }
+
+  .certificate-preview-overlay {
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   CERTIFICATIONS — CLEAN LAYOUT
+============================================ */
+
+.certificate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 42px;
+}
+
+.certificate-row {
+  display: grid;
+  grid-template-columns: minmax(280px, 40%) minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 38px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface, rgba(255, 255, 255, 0.025));
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.certificate-row:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* PDF PREVIEW */
+
+.certificate-pdf {
+  width: 100%;
+  height: 245px;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f5eee8;
+}
+
+.certificate-pdf iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  background: #f5eee8;
+  pointer-events: none;
+}
+
+/* CERTIFICATE DETAILS */
+
+.certificate-info {
+  min-width: 0;
+}
+
+.certificate-info h3 {
+  margin: 12px 0;
+  line-height: 1.25;
+}
+
+.certificate-info p {
+  max-width: 520px;
+  line-height: 1.8;
+}
+
+.certificate-year {
+  display: block;
+  margin-top: 14px;
+}
+
+.certificate-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+
+.certificate-view-link:hover {
+  opacity: 0.7;
+}
+
+.certificate-number {
+  align-self: start;
+  justify-self: end;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .certificate-row {
+    grid-template-columns: minmax(220px, 38%) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .certificate-number {
+    display: none;
+  }
+
+  .certificate-pdf {
+    height: 210px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .certificate-list {
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .certificate-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .certificate-pdf {
+    height: 220px;
+  }
+
+  .certificate-info h3 {
+    font-size: 21px;
+  }
+}

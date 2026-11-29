@@ -1,11 +1,10 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Sun,
   Moon,
   ArrowUpRight,
   Code2,
-  Sparkles,
   Send,
   ExternalLink,
 } from "lucide-react";
@@ -40,7 +39,7 @@ const projects = [
     name: "PACE",
     category: "PERSONAL STUDENT DASHBOARD",
     description:
-      "A personalized academic dashboard designed to help students manage their academic journey. Track semester performance, monitor attendance, maintain historical results and organize weekly class schedules in one workspace.",
+      "A personalised academic dashboard designed to help students manage their academic journey, track semester performance, monitor attendance and organise weekly class schedules.",
     tags: [
       "Python",
       "Flask",
@@ -53,6 +52,16 @@ const projects = [
     color: "pace",
     github: "https://github.com/Serenehue/PACE",
     demo: "https://pace-aasp.onrender.com",
+  },
+  {
+    name: "BloodLink",
+    category: "S3 ACADEMIC PROJECT",
+    description:
+      "A blood donation management platform designed to simplify blood donation and management, particularly during emergencies.",
+    tags: ["Java", "MySQL"],
+    color: "bloodlink",
+    github: "",
+    demo: "https://bloodlink-portal.onrender.com",
   },
 ];
 
@@ -67,7 +76,7 @@ const skills = [
   },
   {
     title: "BACKEND",
-    items: ["Python", "Flask", "Java", "SQLite"],
+    items: ["Python", "Flask", "Java", "SQLite", "MySQL"],
   },
   {
     title: "TOOLS",
@@ -90,15 +99,27 @@ const certificates = [
     description:
       "An introduction to computer science covering algorithms, programming fundamentals, data structures and software development.",
     color: "red",
-    year: "2025",
+    year: "2026",
+    file: "/certificates/cs50x.pdf",
   },
   {
-    name: "Introduction to Python",
-    provider: "GOOGLE",
+    name: "Crash Course on Python",
+    provider: "GOOGLE · COURSERA",
     description:
       "A foundation in Python programming, covering syntax, data types, control flow and practical programming concepts.",
     color: "blue",
     year: "2026",
+    file: "/certificates/google-python.pdf",
+  },
+  {
+    name: "The Joy of Computing using Python",
+    provider: "NPTEL",
+    description:
+      "Completed with an Elite + Silver certificate and an overall score of 80/100.",
+    color: "gold",
+    year: "2026",
+    distinction: "ELITE + SILVER · 80/100",
+    file: "/certificates/nptel-python.pdf",
   },
 ];
 
@@ -289,6 +310,49 @@ function PacePreview() {
 }
 
 // ============================================
+// BLOODLINK PREVIEW
+// ============================================
+
+function BloodLinkPreview() {
+  return (
+    <div className="bloodlink-mockup">
+      <div className="bloodlink-top">
+        <span className="bloodlink-logo">
+          <span>♥</span> BloodLink
+        </span>
+        <span className="bloodlink-menu">☰</span>
+      </div>
+
+      <div className="bloodlink-content">
+        <span className="bloodlink-kicker">
+          EVERY DROP MATTERS
+        </span>
+
+        <h4>
+          Donate blood.
+          <br />
+          <span>Save lives.</span>
+        </h4>
+
+        <p>
+          Connecting donors with those in need.
+        </p>
+
+        <div className="bloodlink-button">
+          Become a donor
+        </div>
+      </div>
+
+      <div className="bloodlink-footer">
+        <span>DONATE</span>
+        <span>CONNECT</span>
+        <span>SAVE LIVES</span>
+      </div>
+    </div>
+  );
+}
+
+// ============================================
 // PROJECT PREVIEW ROUTER
 // ============================================
 
@@ -303,6 +367,9 @@ function ProjectPreview({ project }) {
     case "PACE":
       return <PacePreview />;
 
+    case "BloodLink":
+      return <BloodLinkPreview />;
+
     default:
       return null;
   }
@@ -314,11 +381,90 @@ function ProjectPreview({ project }) {
 
 function App() {
   const [theme, setTheme] = useState("dark");
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
 
-  // ==========================================
+  // SCROLL PROGRESS
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollable =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+      const progress =
+        scrollable > 0
+          ? (window.scrollY / scrollable) * 100
+          : 0;
+
+      setScrollProgress(progress);
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    handleScroll();
+
+    return () =>
+      window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // ACTIVE NAVIGATION
+  useEffect(() => {
+    const sections = document.querySelectorAll(
+      "#home, #about, #work, #skills, #certifications, #contact"
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              b.intersectionRatio - a.intersectionRatio
+          );
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        threshold: [0.2, 0.4, 0.6],
+        rootMargin: "-15% 0px -45% 0px",
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
+  // SCROLL REVEAL
+  useEffect(() => {
+    const elements = document.querySelectorAll(
+      ".reveal-on-scroll"
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+      }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, []);
+
   // CONTACT FORM
-  // ==========================================
-
   const handleSubmit = (event) => {
     event.preventDefault();
 
@@ -336,17 +482,21 @@ function App() {
       `Name: ${name}\nEmail: ${email}\n\n${message}`
     );
 
-   window.location.href =
-  `mailto:swethasatheesh@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href =
+      `mailto:swethasatheesh@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
     <main className={`portfolio ${theme}`}>
+      {/* SCROLL PROGRESS */}
+      <div className="scroll-progress">
+        <div
+          className="scroll-progress-fill"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
 
-      {/* =====================================
-          FLOATING CLOUDS
-      ====================================== */}
-
+      {/* FLOATING CLOUDS */}
       <div className="cloud-layer" aria-hidden="true">
         {Array.from({ length: 8 }, (_, i) => (
           <span
@@ -356,11 +506,7 @@ function App() {
         ))}
       </div>
 
-
-      {/* =====================================
-          ANIMATED STAR BACKGROUND
-      ====================================== */}
-
+      {/* STAR BACKGROUND */}
       <div className="starfield" aria-hidden="true">
         {Array.from({ length: 90 }, (_, i) => (
           <span
@@ -376,26 +522,52 @@ function App() {
         ))}
       </div>
 
-
-      {/* =====================================
-          NAVIGATION
-      ====================================== */}
-
+      {/* NAVIGATION */}
       <header className="navbar">
         <a href="#home" className="brand">
           Swetha Satheesh
         </a>
 
         <nav>
-          <a href="#about">About</a>
-          <a href="#work">Work</a>
-          <a href="#skills">Skills</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#contact">Contact</a>
+          <a
+            href="#about"
+            className={activeSection === "about" ? "active" : ""}
+          >
+            About
+          </a>
+
+          <a
+            href="#work"
+            className={activeSection === "work" ? "active" : ""}
+          >
+            Work
+          </a>
+
+          <a
+            href="#skills"
+            className={activeSection === "skills" ? "active" : ""}
+          >
+            Skills
+          </a>
+
+          <a
+            href="#certifications"
+            className={
+              activeSection === "certifications" ? "active" : ""
+            }
+          >
+            Certifications
+          </a>
+
+          <a
+            href="#contact"
+            className={activeSection === "contact" ? "active" : ""}
+          >
+            Contact
+          </a>
         </nav>
 
         <div className="nav-actions">
-
           <button
             className="theme-toggle"
             onClick={() =>
@@ -409,17 +581,11 @@ function App() {
           <a href="#contact" className="say-hello">
             Say hello <ArrowUpRight size={13} />
           </a>
-
         </div>
       </header>
 
-
-      {/* =====================================
-          HERO
-      ====================================== */}
-
+      {/* HERO */}
       <section className="hero" id="home">
-
         <span className="hero-eyebrow">
           ✳ &nbsp; PORTFOLIO 2026 &nbsp; ✳
         </span>
@@ -443,23 +609,15 @@ function App() {
         </div>
 
         <div className="hero-moon">☾</div>
-
       </section>
 
-
-      {/* =====================================
-          ABOUT
-      ====================================== */}
-
+      {/* ABOUT */}
       <section
         className="about-section section"
         id="about"
       >
-
-        <div className="section-intro">
-          <span className="eyebrow">
-            01 — ABOUT
-          </span>
+        <div className="section-intro reveal-on-scroll">
+          <span className="eyebrow">01 — ABOUT</span>
 
           <h2>
             Building with
@@ -468,9 +626,7 @@ function App() {
           </h2>
         </div>
 
-
-        <div className="about-details">
-
+        <div className="about-details reveal-on-scroll">
           <p>
             I'm a Computer Science and Engineering student
             passionate about software development, thoughtful
@@ -491,21 +647,16 @@ function App() {
             <span>✧ &nbsp; Code that matters</span>
             <span>☾ &nbsp; Moon gazer</span>
           </div>
-
         </div>
 
-
-        {/* UPDATED PROJECT COUNT */}
-
-        <div className="stats-grid">
-
+        <div className="stats-grid reveal-on-scroll">
           <div className="stat-card">
-            <strong>03</strong>
+            <strong>04</strong>
             <span>PERSONAL PROJECTS</span>
           </div>
 
           <div className="stat-card">
-            <strong>02</strong>
+            <strong>03</strong>
             <span>CERTIFICATIONS</span>
           </div>
 
@@ -513,23 +664,15 @@ function App() {
             <strong>∞</strong>
             <span>THINGS TO LEARN</span>
           </div>
-
         </div>
-
       </section>
 
-
-      {/* =====================================
-          SELECTED WORK / PROJECTS
-      ====================================== */}
-
+      {/* PROJECTS */}
       <section
         className="work-section section"
         id="work"
       >
-
-        <div className="section-title-row">
-
+        <div className="section-title-row reveal-on-scroll">
           <div>
             <span className="eyebrow">
               02 — SELECTED WORK
@@ -543,38 +686,26 @@ function App() {
           <span className="year-label">
             2025 — 2026
           </span>
-
         </div>
 
-
         <div className="project-list">
-
           {projects.map((project, index) => (
-
             <article
-              className="project-row"
+              className="project-row reveal-on-scroll"
               key={project.name}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
-
-              {/* PROJECT PREVIEW */}
-
               <div
                 className={`project-preview ${project.color}`}
               >
-
                 <ProjectPreview project={project} />
 
                 <span className="preview-index">
                   0{index + 1}
                 </span>
-
               </div>
 
-
-              {/* PROJECT DESCRIPTION */}
-
               <div className="project-description">
-
                 <span className="project-category">
                   {project.category}
                 </span>
@@ -583,22 +714,13 @@ function App() {
 
                 <p>{project.description}</p>
 
-
-                {/* TECHNOLOGY TAGS */}
-
                 <div className="project-tags">
-
                   {project.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
                   ))}
-
                 </div>
 
-
-                {/* PROJECT LINKS */}
-
                 <div className="project-actions">
-
                   {project.github && (
                     <a
                       href={project.github}
@@ -621,92 +743,65 @@ function App() {
                     </a>
                   )}
 
-                  {!project.demo && (
-                    <span>Currently in development</span>
+                  {!project.github && (
+                    <span>Source code not listed</span>
                   )}
-
                 </div>
-
               </div>
-
-
-              {/* PROJECT ARROW */}
 
               <a
                 className="project-arrow"
-                href={project.demo || "#work"}
-                target={project.demo ? "_blank" : undefined}
-                rel={project.demo ? "noreferrer" : undefined}
+                href={project.demo || project.github || "#work"}
+                target={
+                  project.demo || project.github
+                    ? "_blank"
+                    : undefined
+                }
+                rel="noreferrer"
                 aria-label={`View ${project.name}`}
               >
                 <ArrowUpRight />
               </a>
-
             </article>
-
           ))}
-
         </div>
-
       </section>
 
-
-      {/* =====================================
-          SKILLS
-      ====================================== */}
-
+      {/* SKILLS */}
       <section
         className="skills-section section"
         id="skills"
       >
+        <div className="reveal-on-scroll">
+          <span className="eyebrow">03 — TOOLKIT</span>
 
-        <span className="eyebrow">
-          03 — TOOLKIT
-        </span>
-
-        <h2>
-          Skills & <em>tools.</em>
-        </h2>
-
+          <h2>
+            Skills & <em>tools.</em>
+          </h2>
+        </div>
 
         <div className="skills-grid">
-
-          {skills.map((group) => (
-
+          {skills.map((group, index) => (
             <div
-              className="skill-column"
+              className="skill-column reveal-on-scroll"
               key={group.title}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
-
               <h3>{group.title}</h3>
 
               {group.items.map((skill) => (
-
-                <div
-                  className="skill-entry"
-                  key={skill}
-                >
+                <div className="skill-entry" key={skill}>
                   <span>{skill}</span>
                   <span>✳</span>
                 </div>
-
               ))}
-
             </div>
-
           ))}
-
         </div>
-
       </section>
 
-
-      {/* =====================================
-          CELESTIAL QUOTE
-      ====================================== */}
-
-      <section className="quote-section">
-
+      {/* QUOTE */}
+      <section className="quote-section reveal-on-scroll">
         <span className="quote-moon">☾</span>
 
         <p>
@@ -715,123 +810,86 @@ function App() {
           and the moon is full of dreams."
         </p>
 
-        <span className="quote-moon right">
-          ☽
-        </span>
-
+        <span className="quote-moon right">☽</span>
       </section>
 
-
-      {/* =====================================
-          CERTIFICATIONS
-      ====================================== */}
-
+      {/* CERTIFICATIONS */}
       <section
         className="certifications-section section"
         id="certifications"
       >
+        <div className="reveal-on-scroll">
+          <span className="eyebrow">
+            04 — CERTIFICATIONS
+          </span>
 
-        <span className="eyebrow">
-          04 — CERTIFICATIONS
+          <h2>
+            <em>Credentials.</em>
+          </h2>
+        </div>
+
+       
+         
+<div className="certificate-list">
+  {certificates.map((certificate, index) => (
+    <article
+      className="certificate-row reveal-on-scroll"
+      key={certificate.name}
+      style={{ transitionDelay: `${index * 100}ms` }}
+    >
+      <div className={`certificate-art certificate-pdf ${certificate.color}`}>
+        <iframe
+          src={`${certificate.file}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+          title={`${certificate.name} certificate`}
+          tabIndex={-1}
+        />
+      </div>
+
+      <div className="certificate-info">
+        <span className="certificate-provider">
+          {certificate.provider}
         </span>
 
-        <h2>
-          <em>Credentials.</em>
-        </h2>
+        <h3>{certificate.name}</h3>
 
+        <p>{certificate.description}</p>
 
-        <div className="certificate-list">
+        {certificate.distinction && (
+          <span className="certificate-distinction">
+            {certificate.distinction}
+          </span>
+        )}
 
-          {certificates.map((certificate, index) => (
+        <span className="certificate-year">
+          Issued {certificate.year}
+        </span>
 
-            <article
-              className="certificate-row"
-              key={certificate.name}
-            >
+        <a
+          className="certificate-view-link"
+          href={certificate.file}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View full certificate <ArrowUpRight size={14} />
+        </a>
+      </div>
 
-              {/* CERTIFICATE ART */}
-
-              <div
-                className={`certificate-art ${certificate.color}`}
-              >
-
-                <div className="certificate-inner">
-
-                  <span className="certificate-kicker">
-                    CERTIFICATE OF COMPLETION
-                  </span>
-
-                  <Sparkles size={20} />
-
-                  <strong>
-                    {certificate.color === "red"
-                      ? "CS50x"
-                      : "Google"}
-                  </strong>
-
-                  <span className="certificate-art-course">
-                    {certificate.color === "red"
-                      ? "INTRODUCTION TO COMPUTER SCIENCE"
-                      : "INTRODUCTION TO PYTHON"}
-                  </span>
-
-                  <span className="certificate-art-seal">
-                    ✦
-                  </span>
-
-                  <small>{certificate.year}</small>
-
-                </div>
-
-              </div>
-
-
-              {/* CERTIFICATE DETAILS */}
-
-              <div className="certificate-info">
-
-                <span className="certificate-provider">
-                  {certificate.provider}
-                </span>
-
-                <h3>{certificate.name}</h3>
-
-                <p>{certificate.description}</p>
-
-                <span className="certificate-year">
-                  Issued {certificate.year}
-                </span>
-
-              </div>
-
-
-              <span className="certificate-number">
-                0{index + 1}
-              </span>
-
-            </article>
-
-          ))}
-
-        </div>
+      <span className="certificate-number">
+        0{index + 1}
+      </span>
+    </article>
+  ))}
+</div>
 
       </section>
 
-
-      {/* =====================================
-          CONTACT
-      ====================================== */}
-
+      {/* CONTACT */}
       <section
         className="contact-section section"
         id="contact"
       >
-
-        <div className="contact-copy">
-
-          <span className="eyebrow">
-            05 — CONTACT
-          </span>
+        <div className="contact-copy reveal-on-scroll">
+          <span className="eyebrow">05 — CONTACT</span>
 
           <h2>
             Let's make something
@@ -846,7 +904,6 @@ function App() {
             to connect, I'd love to hear from you.
           </p>
 
-
           <a
             href="https://github.com/Serenehue"
             target="_blank"
@@ -857,19 +914,13 @@ function App() {
             GitHub
             <ArrowUpRight size={13} />
           </a>
-
         </div>
 
-
-        {/* CONTACT FORM */}
-
         <form
-          className="contact-form"
+          className="contact-form reveal-on-scroll"
           onSubmit={handleSubmit}
         >
-
           <div className="form-row">
-
             <label>
               NAME
 
@@ -879,7 +930,6 @@ function App() {
                 required
               />
             </label>
-
 
             <label>
               EMAIL
@@ -891,9 +941,7 @@ function App() {
                 required
               />
             </label>
-
           </div>
-
 
           <label>
             MESSAGE
@@ -906,7 +954,6 @@ function App() {
             />
           </label>
 
-
           <button
             type="submit"
             className="send-button"
@@ -914,22 +961,14 @@ function App() {
             Send message <Send size={14} />
           </button>
 
-
           <span className="form-note">
             Opens your email application to send the message.
           </span>
-
         </form>
-
       </section>
 
-
-      {/* =====================================
-          FOOTER
-      ====================================== */}
-
+      {/* FOOTER */}
       <footer className="footer">
-
         <a href="#home" className="footer-brand">
           Swetha <span>.</span>
         </a>
@@ -941,12 +980,9 @@ function App() {
         <a href="#home">
           BACK TO TOP ↑
         </a>
-
       </footer>
 
-
       {/* FLOATING BACK TO TOP */}
-
       <a
         href="#home"
         className="floating-moon"
@@ -954,7 +990,6 @@ function App() {
       >
         ☾
       </a>
-
     </main>
   );
 }
