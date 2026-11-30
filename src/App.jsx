@@ -124,6 +124,17 @@ const certificates = [
     image: "nptel-python.png",
     file: "/certificates/nptel-python.pdf",
   },
+  {
+    name: "Git and GitHub Essentials",
+    provider: "IBM DEVELOPER SKILLS NETWORK · COURSERA",
+    description:
+      "A digital credential covering essential Git and GitHub concepts, including version control and working with repositories.",
+    color: "ibm",
+    year: "2026",
+    image: "ibm-git-github-badge.png",
+    file: "https://coursera.org/verify/W10DZETJA86K",
+credlyUrl: "https://www.credly.com/badges/283191b4-b66d-4472-9bd4-fdd2ef033d9d",
+  },
 ];
 
 // ============================================
@@ -661,7 +672,7 @@ function App() {
           </div>
 
           <div className="stat-card">
-            <strong>03</strong>
+            <strong>04</strong>
             <span>CERTIFICATIONS</span>
           </div>
 
@@ -885,6 +896,18 @@ function App() {
                   View Full Certificate
                   <ArrowUpRight size={14} />
                 </a>
+
+                {certificate.credlyUrl && (
+                  <a
+                    className="certificate-view-link"
+                    href={certificate.credlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Credly Badge
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
               </div>
 
               <span className="certificate-number">
