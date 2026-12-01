@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   Sun,
@@ -36,22 +35,14 @@ const projects = [
     demo: "",
   },
   {
-    name: "PACE",
-    category: "PERSONAL STUDENT DASHBOARD",
+    name: "The Library",
+    category: "PERSONAL PROJECT",
     description:
-      "A personalised academic dashboard designed to help students manage their academic journey, track semester performance, monitor attendance and organise weekly class schedules.",
-    tags: [
-      "Python",
-      "Flask",
-      "SQLite",
-      "SQLAlchemy",
-      "HTML",
-      "CSS",
-      "JavaScript",
-    ],
-    color: "pace",
-    github: "https://github.com/Serenehue/PACE",
-    demo: "https://pace-aasp.onrender.com",
+      "A digital reading shelf where readers can add books, record authors, rate their reads and keep personal thoughts in one place.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    color: "library",
+    github: "https://github.com/Serenehue/The-Library",
+    demo: "https://library-jet-phi.vercel.app/",
   },
   {
     name: "BloodLink",
@@ -89,7 +80,7 @@ const skills = [
 ];
 
 // ============================================
-// CERTIFICATIONS
+// CERTIFICATIONS AND MEMBERSHIPS
 // ============================================
 
 const certificates = [
@@ -133,7 +124,19 @@ const certificates = [
     year: "2026",
     image: "ibm-git-github-badge.png",
     file: "https://coursera.org/verify/W10DZETJA86K",
-credlyUrl: "https://www.credly.com/badges/283191b4-b66d-4472-9bd4-fdd2ef033d9d",
+    credlyUrl:
+      "https://www.credly.com/badges/283191b4-b66d-4472-9bd4-fdd2ef033d9d",
+  },
+  {
+    name: "IEI Students’ Chapter Membership",
+    provider: "THE INSTITUTION OF ENGINEERS (INDIA) · TKMCE",
+    description:
+      "Student membership of The Institution of Engineers (India), through the Students’ Chapter at Thangal Kunju Musaliar College of Engineering, Kollam. Valid through 2028.",
+    color: "iei",
+    year: "2028",
+    image: "IEIESC_691005_TKMC_CS_44422.png",
+    file: "/certificates/IEIESC_691005_TKMC_CS_44422.pdf",
+    membershipNumber: "IEIESC/691005/TKMC/CS/44422",
   },
 ];
 
@@ -262,63 +265,53 @@ function BookNestPreview() {
 }
 
 // ============================================
-// PACE PREVIEW
+// THE LIBRARY PREVIEW
 // ============================================
 
-function PacePreview() {
+function LibraryPreview() {
   return (
-    <div className="pace-mockup">
-      <div className="pace-mock-header">
+    <div className="library-mockup">
+      <div className="library-topbar">
         <div>
-          <span className="pace-mock-label">
-            YOUR STUDENT WORKSPACE
+          <span className="library-kicker">
+            A LITTLE SPACE FOR STORIES
           </span>
 
           <h4>
-            PACE<span>.</span>
+            The Library<span>.</span>
           </h4>
         </div>
 
-        <span>✦</span>
+        <span className="library-mark">✦</span>
       </div>
 
-      <p className="pace-mock-subtitle">
-        Make every semester count.
-      </p>
-
-      <div className="pace-mock-stats">
-        <div>
-          <small>SEMESTER</small>
-          <strong>03</strong>
+      <div className="library-shelf">
+        <div className="library-book library-book-one">
+          <span>
+            PRIDE &amp;<br />
+            PREJUDICE
+          </span>
         </div>
 
-        <div>
-          <small>CGPA</small>
-          <strong>6.89</strong>
+        <div className="library-book library-book-two">
+          <span>
+            THE<br />
+            MIDNIGHT<br />
+            LIBRARY
+          </span>
         </div>
 
-        <div>
-          <small>ATTENDANCE</small>
-          <strong>92%</strong>
+        <div className="library-book library-book-three">
+          <span>
+            ATOMIC<br />
+            HABITS
+          </span>
         </div>
       </div>
 
-      <div className="pace-mock-bottom">
-        <span>✧ YOUR WEEKLY PLANNER</span>
-
-        <div className="pace-mock-days">
-          <span>MON</span>
-          <span>TUE</span>
-          <span>WED</span>
-          <span>THU</span>
-          <span>FRI</span>
-        </div>
-
-        <div className="pace-mock-schedule">
-          <i />
-          <i />
-          <i />
-        </div>
+      <div className="library-caption">
+        <span>YOUR PERSONAL BOOKSHELF</span>
+        <strong>Read · Reflect · Repeat</strong>
       </div>
     </div>
   );
@@ -380,8 +373,8 @@ function ProjectPreview({ project }) {
     case "BookNest":
       return <BookNestPreview />;
 
-    case "PACE":
-      return <PacePreview />;
+    case "The Library":
+      return <LibraryPreview />;
 
     case "BloodLink":
       return <BloodLinkPreview />;
@@ -662,18 +655,21 @@ function App() {
           <div className="interest-tags">
             <span>✧ &nbsp; Code that matters</span>
             <span>☾ &nbsp; Moon gazer</span>
+            <span title="The Institution of Engineers (India)">
+              ✧ &nbsp; IEI Member
+            </span>
           </div>
         </div>
 
         <div className="stats-grid reveal-on-scroll">
           <div className="stat-card">
             <strong>04</strong>
-            <span>PERSONAL PROJECTS</span>
+            <span>PROJECTS BUILT</span>
           </div>
 
           <div className="stat-card">
-            <strong>04</strong>
-            <span>CERTIFICATIONS</span>
+            <strong>05</strong>
+            <span>CREDENTIALS & MEMBERSHIPS</span>
           </div>
 
           <div className="stat-card">
@@ -829,14 +825,14 @@ function App() {
         <span className="quote-moon right">☽</span>
       </section>
 
-      {/* CERTIFICATIONS */}
+      {/* CERTIFICATIONS AND MEMBERSHIPS */}
       <section
         className="certifications-section section"
         id="certifications"
       >
         <div className="reveal-on-scroll">
           <span className="eyebrow">
-            04 — CERTIFICATIONS
+            04 — CREDENTIALS & MEMBERSHIPS
           </span>
 
           <h2>
@@ -851,21 +847,36 @@ function App() {
               key={certificate.name}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              {/* CERTIFICATE IMAGE */}
-              <a
-                className={`certificate-art certificate-pdf ${certificate.color}`}
-                href={certificate.file}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open ${certificate.name} certificate`}
-              >
-                <img
-                  src={`/certificates/${certificate.image}`}
-                  alt={`${certificate.name} certificate`}
-                  className="certificate-thumbnail"
-                  loading="lazy"
-                />
-              </a>
+              {/* CERTIFICATE IMAGE / PREVIEW */}
+ 
+{/* CERTIFICATE IMAGE / PREVIEW */}
+<a
+  className={`certificate-art certificate-pdf ${certificate.color}`}
+  href={certificate.file}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`Open ${certificate.name}`}
+>
+  {certificate.image ? (
+    <img
+      src={`/certificates/${certificate.image}`}
+      alt={`${certificate.name} certificate`}
+      className="certificate-thumbnail"
+      loading="eager"
+      onError={(event) => {
+        event.currentTarget.style.display = "none";
+      }}
+    />
+  ) : (
+    <div className="iei-certificate-preview">
+      <span className="iei-seal">IEI</span>
+      <strong>STUDENTS' CHAPTER</strong>
+      <span>Certificate of Membership</span>
+      <small>VALID UP TO 2028</small>
+    </div>
+  )}
+</a>
+
 
               {/* CERTIFICATE INFORMATION */}
               <div className="certificate-info">
@@ -884,18 +895,31 @@ function App() {
                 )}
 
                 <span className="certificate-year">
-                  Issued {certificate.year}
+                  {certificate.membershipNumber
+                    ? `Valid until ${certificate.year}`
+                    : `Issued ${certificate.year}`}
                 </span>
 
-                <a
-                  className="certificate-view-link"
-                  href={certificate.file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Full Certificate
-                  <ArrowUpRight size={14} />
-                </a>
+                {certificate.membershipNumber && (
+                  <span className="certificate-year">
+                    Membership No. {certificate.membershipNumber}
+                  </span>
+                )}
+
+              <a
+  className="certificate-view-link"
+  href={certificate.file}
+  download={certificate.file.startsWith("/") ? true : undefined}
+  target={certificate.file.startsWith("/") ? undefined : "_blank"}
+  rel="noopener noreferrer"
+>
+  {certificate.file.startsWith("/")
+    ? certificate.membershipNumber
+      ? "Download Membership Certificate"
+      : "Download Certificate"
+    : "View Full Certificate"}
+  <ArrowUpRight size={14} />
+</a>
 
                 {certificate.credlyUrl && (
                   <a
