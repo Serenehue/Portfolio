@@ -988,6 +988,9 @@ button, input, textarea {
 }
 
 /* CERTIFICATIONS */
+/* ============================================
+   CERTIFICATIONS
+============================================ */
 
 .certifications-section h2 {
   margin-bottom: 50px;
@@ -996,18 +999,18 @@ button, input, textarea {
 .certificate-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .certificate-row {
   position: relative;
   display: grid;
-  grid-template-columns: 23% 1fr 25px;
+  grid-template-columns: 23% minmax(0, 1fr) 25px;
   align-items: center;
-  gap: 25px;
-  padding: 15px;
+  gap: 30px;
+  padding: 18px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 6px;
   background: var(--card);
   transition: border-color .3s ease, transform .3s ease;
 }
@@ -1018,29 +1021,24 @@ button, input, textarea {
 }
 
 .certificate-art {
-  min-height: 145px;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 0;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 5px;
+  background: #f5eee8;
   text-decoration: none;
 }
 
-.certificate-art.red {
-  background: #92213b;
-}
-
-.certificate-art.blue {
-  background: #1769d3;
-}
-
-.certificate-art.gold {
-  background: #d4b16b;
-}
-
+.certificate-art.red,
+.certificate-art.blue,
+.certificate-art.gold,
 .certificate-art.ibm {
-  background: #f5f5f5;
+  background: #f5eee8;
 }
 
 .certificate-art.iei {
@@ -1053,61 +1051,66 @@ button, input, textarea {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 145px;
+  min-height: 0;
   object-fit: contain;
+  background: #f5eee8;
 }
 
 .certificate-info {
+  min-width: 0;
   padding: 10px 0;
 }
 
 .certificate-provider {
+  display: block;
   color: var(--accent);
-  font-size: 8px;
-  letter-spacing: 1.5px;
-  line-height: 1.7;
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  line-height: 1.8;
 }
 
 .certificate-info h3 {
-  margin: 10px 0;
+  margin: 12px 0;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 500;
+  line-height: 1.2;
 }
 
 .certificate-info p {
+  max-width: 850px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.9;
 }
 
 .certificate-distinction {
   display: inline-block;
-  margin-top: 10px;
-  padding: 6px 9px;
+  margin-top: 12px;
+  padding: 7px 11px;
   border: 1px solid var(--line);
   border-radius: 3px;
   color: var(--accent);
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 1px;
 }
 
 .certificate-year {
   display: block;
-  margin-top: 12px;
+  margin-top: 13px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.7;
 }
 
 .certificate-view-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 12px;
-  margin-right: 15px;
+  gap: 6px;
+  margin-top: 13px;
+  margin-right: 18px;
   color: var(--accent);
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
   transition: opacity .25s ease;
 }
@@ -1119,7 +1122,7 @@ button, input, textarea {
 .certificate-number {
   align-self: center;
   color: var(--accent);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 /* IEI MEMBERSHIP PREVIEW */
@@ -1129,10 +1132,11 @@ button, input, textarea {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
-  min-height: 145px;
-  padding: 12px;
+  height: 100%;
+  min-height: 280px;
+  padding: 15px;
   text-align: center;
   font-family: 'Cormorant Garamond', serif;
 }
@@ -1140,28 +1144,28 @@ button, input, textarea {
 .iei-seal {
   display: grid;
   place-items: center;
-  width: 35px;
-  height: 35px;
+  width: 42px;
+  height: 42px;
   border: 2px solid #8b683d;
   border-radius: 50%;
   font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .iei-certificate-preview strong {
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 1px;
 }
 
 .iei-certificate-preview > span:not(.iei-seal) {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
 }
 
 .iei-certificate-preview small {
   font-family: 'DM Sans', sans-serif;
-  font-size: 7px;
+  font-size: 8px;
   letter-spacing: 1px;
 }
 
@@ -1732,5 +1736,63 @@ button, input, textarea {
 @media (prefers-reduced-motion: reduce) {
   .floating-cloud {
     animation: none;
+  }
+}
+
+/* ============================================
+   CERTIFICATIONS — RESPONSIVE
+============================================ */
+
+@media (max-width: 768px) {
+  .certificate-row {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 18px;
+    padding: 13px;
+  }
+
+  .certificate-art {
+    height: 170px;
+    min-height: 170px;
+  }
+
+  .certificate-thumbnail {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .certificate-info h3 {
+    font-size: 22px;
+  }
+
+  .certificate-info p {
+    font-size: 10px;
+  }
+
+  .certificate-number {
+    display: none;
+  }
+
+  .iei-certificate-preview {
+    min-height: 170px;
+  }
+}
+
+@media (max-width: 480px) {
+  .certificate-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .certificate-art {
+    height: 210px;
+    min-height: 210px;
+  }
+
+  .certificate-info h3 {
+    font-size: 21px;
+  }
+
+  .certificate-view-link {
+    font-size: 10px;
   }
 }

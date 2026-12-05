@@ -15,6 +15,16 @@ import "./App.css";
 
 const projects = [
   {
+    name: "Zenith Lite",
+    category: "CS50X FINAL PROJECT · HARVARD UNIVERSITY",
+    description:
+      "A productivity dashboard developed as my CS50x Final Project, designed to help users organise tasks and manage their daily productivity through a simple, intuitive interface.",
+    tags: ["Python", "Flask", "SQLite", "HTML", "CSS", "JavaScript"],
+    color: "green",
+    github: "https://github.com/Serenehue/zenith-lite",
+    demo: "https://zenith-lite-2.onrender.com/",
+  },
+  {
     name: "Zenith",
     category: "PRODUCTIVITY PLATFORM",
     description:
@@ -201,6 +211,180 @@ function ZenithPreview() {
 }
 
 // ============================================
+// ZENITH LITE PREVIEW — CS50X FINAL PROJECT
+// ============================================
+
+function ZenithLitePreview() {
+  return (
+    <div
+      className="zenith-lite-mockup"
+      style={{
+        minHeight: "175px",
+        height: "100%",
+        padding: "15px",
+        boxSizing: "border-box",
+        borderRadius: "5px",
+        overflow: "hidden",
+        background: "#f5f0e7",
+        color: "#453d34",
+        fontFamily: "inherit",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          paddingBottom: "9px",
+          borderBottom: "1px solid #ded5c8",
+        }}
+      >
+        <strong style={{ fontSize: "17px", letterSpacing: "-0.7px" }}>
+          zenith lite<span style={{ color: "#9b8061" }}>.</span>
+        </strong>
+        <span
+          style={{
+            fontSize: "7px",
+            letterSpacing: "1.1px",
+            color: "#8b7c6b",
+          }}
+        >
+          YOUR DASHBOARD
+        </span>
+      </div>
+
+      <div style={{ paddingTop: "13px" }}>
+        <span
+          style={{
+            fontSize: "7px",
+            letterSpacing: "1.2px",
+            color: "#938575",
+          }}
+        >
+          A LITTLE SPACE TO GET THINGS DONE
+        </span>
+
+        <h4
+          style={{
+            margin: "5px 0 3px",
+            fontSize: "19px",
+            fontWeight: 600,
+            letterSpacing: "-0.5px",
+          }}
+        >
+          Make today count.
+        </h4>
+
+        <p style={{ margin: 0, fontSize: "8px", color: "#897e72" }}>
+          Organise your day, one task at a time.
+        </p>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "8px",
+            marginTop: "12px",
+          }}
+        >
+          <div
+            style={{
+              padding: "9px",
+              background: "#e9e1d5",
+              borderRadius: "4px",
+            }}
+          >
+            <span
+              style={{
+                display: "block",
+                fontSize: "7px",
+                color: "#887b6b",
+              }}
+            >
+              MY TASKS
+            </span>
+            <strong
+              style={{
+                display: "block",
+                margin: "4px 0",
+                fontSize: "17px",
+              }}
+            >
+              08
+            </strong>
+            <span style={{ fontSize: "7px", color: "#887b6b" }}>
+              Stay on track
+            </span>
+          </div>
+
+          <div
+            style={{
+              padding: "9px",
+              background: "#e9e1d5",
+              borderRadius: "4px",
+            }}
+          >
+            <span
+              style={{
+                display: "block",
+                fontSize: "7px",
+                color: "#887b6b",
+              }}
+            >
+              COMPLETED
+            </span>
+            <strong
+              style={{
+                display: "block",
+                margin: "4px 0",
+                fontSize: "17px",
+              }}
+            >
+              05
+            </strong>
+            <span style={{ fontSize: "7px", color: "#887b6b" }}>
+              Keep going
+            </span>
+          </div>
+        </div>
+
+        <div style={{ marginTop: "11px" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              marginBottom: "5px",
+              fontSize: "7px",
+            }}
+          >
+            <strong>DAILY PROGRESS</strong>
+            <span style={{ color: "#8b7c6b" }}>65%</span>
+          </div>
+
+          <div
+            style={{
+              height: "5px",
+              borderRadius: "5px",
+              background: "#e2d9cc",
+              overflow: "hidden",
+            }}
+          >
+            <div
+              style={{
+                width: "65%",
+                height: "100%",
+                borderRadius: "5px",
+                background: "#9a8061",
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ============================================
 // BOOKNEST PREVIEW
 // ============================================
 
@@ -263,7 +447,6 @@ function BookNestPreview() {
     </div>
   );
 }
-
 // ============================================
 // THE LIBRARY PREVIEW
 // ============================================
@@ -367,6 +550,9 @@ function BloodLinkPreview() {
 
 function ProjectPreview({ project }) {
   switch (project.name) {
+    case "Zenith Lite":
+      return <ZenithLitePreview />;
+
     case "Zenith":
       return <ZenithPreview />;
 
@@ -592,8 +778,7 @@ function App() {
           </a>
         </div>
       </header>
-
-      {/* HERO */}
+            {/* HERO */}
       <section className="hero" id="home">
         <span className="hero-eyebrow">
           ✳ &nbsp; PORTFOLIO 2026 &nbsp; ✳
@@ -663,7 +848,7 @@ function App() {
 
         <div className="stats-grid reveal-on-scroll">
           <div className="stat-card">
-            <strong>04</strong>
+            <strong>05</strong>
             <span>PROJECTS BUILT</span>
           </div>
 
@@ -824,8 +1009,7 @@ function App() {
 
         <span className="quote-moon right">☽</span>
       </section>
-
-      {/* CERTIFICATIONS AND MEMBERSHIPS */}
+            {/* CERTIFICATIONS AND MEMBERSHIPS */}
       <section
         className="certifications-section section"
         id="certifications"
@@ -848,35 +1032,32 @@ function App() {
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               {/* CERTIFICATE IMAGE / PREVIEW */}
- 
-{/* CERTIFICATE IMAGE / PREVIEW */}
-<a
-  className={`certificate-art certificate-pdf ${certificate.color}`}
-  href={certificate.file}
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label={`Open ${certificate.name}`}
->
-  {certificate.image ? (
-    <img
-      src={`/certificates/${certificate.image}`}
-      alt={`${certificate.name} certificate`}
-      className="certificate-thumbnail"
-      loading="eager"
-      onError={(event) => {
-        event.currentTarget.style.display = "none";
-      }}
-    />
-  ) : (
-    <div className="iei-certificate-preview">
-      <span className="iei-seal">IEI</span>
-      <strong>STUDENTS' CHAPTER</strong>
-      <span>Certificate of Membership</span>
-      <small>VALID UP TO 2028</small>
-    </div>
-  )}
-</a>
-
+              <a
+                className={`certificate-art certificate-pdf ${certificate.color}`}
+                href={certificate.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${certificate.name}`}
+              >
+                {certificate.image ? (
+                  <img
+                    src={`/certificates/${certificate.image}`}
+                    alt={`${certificate.name} certificate`}
+                    className="certificate-thumbnail"
+                    loading="eager"
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
+                ) : (
+                  <div className="iei-certificate-preview">
+                    <span className="iei-seal">IEI</span>
+                    <strong>STUDENTS' CHAPTER</strong>
+                    <span>Certificate of Membership</span>
+                    <small>VALID UP TO 2028</small>
+                  </div>
+                )}
+              </a>
 
               {/* CERTIFICATE INFORMATION */}
               <div className="certificate-info">
@@ -906,20 +1087,20 @@ function App() {
                   </span>
                 )}
 
-              <a
-  className="certificate-view-link"
-  href={certificate.file}
-  download={certificate.file.startsWith("/") ? true : undefined}
-  target={certificate.file.startsWith("/") ? undefined : "_blank"}
-  rel="noopener noreferrer"
->
-  {certificate.file.startsWith("/")
-    ? certificate.membershipNumber
-      ? "Download Membership Certificate"
-      : "Download Certificate"
-    : "View Full Certificate"}
-  <ArrowUpRight size={14} />
-</a>
+                <a
+                  className="certificate-view-link"
+                  href={certificate.file}
+                  download={certificate.file.startsWith("/") ? true : undefined}
+                  target={certificate.file.startsWith("/") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                >
+                  {certificate.file.startsWith("/")
+                    ? certificate.membershipNumber
+                      ? "Download Membership Certificate"
+                      : "Download Certificate"
+                    : "View Full Certificate"}
+                  <ArrowUpRight size={14} />
+                </a>
 
                 {certificate.credlyUrl && (
                   <a
