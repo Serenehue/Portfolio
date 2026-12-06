@@ -34,16 +34,18 @@ const projects = [
     github: "https://github.com/Serenehue/zenith-lite",
     demo: "https://zenith-2-0.onrender.com",
   },
+
   {
-    name: "BookNest",
-    category: "PERSONAL PROJECT",
+    name: "CozyCoin",
+    category: "AI-ASSISTED PERSONAL PROJECT",
     description:
-      "A reading-focused digital experience exploring a more enjoyable way to discover, organise and keep track of books.",
-    tags: ["React", "JavaScript", "CSS"],
+      "An accessible money utility featuring cash counting, payment and change calculations, sale price comparisons, bill splitting and better-deal tools. Includes large text, audio feedback, colorblind-safe themes and high-contrast settings.",
+    tags: ["Google AI Studio", "AI-assisted Development", "Accessibility"],
     color: "terracotta",
-    github: "https://github.com/Serenehue/Booknest",
-    demo: "",
+    github: "",
+    demo: "https://cozycoin.ai.studio/",
   },
+
   {
     name: "The Library",
     category: "PERSONAL PROJECT",
@@ -398,68 +400,70 @@ function ZenithLitePreview() {
 // BOOKNEST PREVIEW
 // ============================================
 
-function BookNestPreview() {
+
+function CozyCoinPreview() {
   return (
-    <div className="booknest-mockup">
-      <div className="booknest-heading">
-        <div>
-          <span className="booknest-label">
-            YOUR READING CORNER
-          </span>
-
-          <h4>
-            booknest<span>.</span>
-          </h4>
-        </div>
-
-        <span className="booknest-sparkle">✳</span>
+    <div
+      style={{
+        minHeight: "175px",
+        height: "100%",
+        padding: "18px",
+        boxSizing: "border-box",
+        borderRadius: "5px",
+        background: "#f5f3ed",
+        color: "#244f42",
+        fontFamily: "inherit",
+      }}
+    >
+      <div style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        borderBottom: "1px solid #d8ded7",
+        paddingBottom: "10px",
+      }}>
+        <strong style={{ fontSize: "20px" }}>CozyCoin.</strong>
+        <span style={{ fontSize: "9px" }}>COUNT CASH · PAY · SAVE</span>
       </div>
 
-      <p className="booknest-subtitle">
-        A little world between the pages.
+      <p style={{ fontSize: "10px", marginTop: "13px" }}>
+        YOUR EVERYDAY MONEY TOOLKIT
       </p>
 
-      <div className="book-shelf">
-        <div className="mock-book book-one">
-          <span>
-            THE<br />
-            ART OF<br />
-            SLOW LIVING
-          </span>
-        </div>
-
-        <div className="mock-book book-two">
-          <span>
-            THE<br />
-            MIDNIGHT<br />
-            LIBRARY
-          </span>
-        </div>
-
-        <div className="mock-book book-three">
-          <span>
-            ATOMIC<br />
-            HABITS
-          </span>
-        </div>
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: "8px",
+        marginTop: "12px",
+      }}>
+        {["Count Cash", "Pay & Change", "Sale Price", "Split & Tip"].map(
+          (tool) => (
+            <div key={tool} style={{
+              padding: "12px 8px",
+              background: "#e5eee8",
+              border: "1px solid #b7cfc1",
+              borderRadius: "5px",
+              fontSize: "11px",
+              fontWeight: 600,
+            }}>
+              {tool}
+            </div>
+          )
+        )}
       </div>
 
-      <div className="booknest-progress">
-        <div>
-          <span>YOUR READING JOURNEY</span>
-          <strong>68%</strong>
-        </div>
-
-        <div className="booknest-track">
-          <span />
-        </div>
-      </div>
+      <p style={{
+        fontSize: "9px",
+        marginTop: "12px",
+        color: "#58796b",
+      }}>
+        ACCESSIBLE BY DESIGN · VOICE · LARGE TEXT
+      </p>
     </div>
   );
 }
-// ============================================
-// THE LIBRARY PREVIEW
-// ============================================
+
+
 
 function LibraryPreview() {
   return (
@@ -510,9 +514,7 @@ function LibraryPreview() {
   );
 }
 
-// ============================================
-// BLOODLINK PREVIEW
-// ============================================
+
 
 function BloodLinkPreview() {
   return (
@@ -554,9 +556,8 @@ function BloodLinkPreview() {
   );
 }
 
-// ============================================
-// PROJECT PREVIEW ROUTER
-// ============================================
+
+
 
 function ProjectPreview({ project }) {
   switch (project.name) {
@@ -566,8 +567,8 @@ function ProjectPreview({ project }) {
     case "Zenith":
       return <ZenithPreview />;
 
-    case "BookNest":
-      return <BookNestPreview />;
+    case "CozyCoin":
+      return <CozyCoinPreview />;
 
     case "The Library":
       return <LibraryPreview />;
@@ -580,9 +581,8 @@ function ProjectPreview({ project }) {
   }
 }
 
-// ============================================
-// MAIN APP
-// ============================================
+
+
 
 function App() {
   const [theme, setTheme] = useState("dark");
