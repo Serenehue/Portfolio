@@ -115,6 +115,16 @@ const certificates = [
     file: "/certificates/google-python.pdf",
   },
   {
+  name: "Google AI Professional Certificate",
+  provider: "GOOGLE · COURSERA",
+  description:
+    "A professional certificate comprising eight courses covering AI fundamentals, brainstorming, research, communication, content creation, data analysis, app building and deployment.",
+  color: "google-ai",
+  year: "2026",
+  image: "google-ai.png",
+  file: "https://coursera.org/verify/professional-cert/5YIA7A18DJR1",
+},
+  {
     name: "The Joy of Computing using Python",
     provider: "NPTEL",
     description:
@@ -791,10 +801,10 @@ function App() {
         </h1>
 
         <p>
-          A full-stack developer and UX enthusiast who
-          believes software should feel as good as it works.
-          I craft thoughtful interfaces and build the systems
-          that power them.
+           A computer science student and UX enthusiast who
+  believes software should feel as good as it works.
+  I enjoy crafting thoughtful interfaces, exploring new
+  technologies and building meaningful projects.
         </p>
 
         <div className="hero-bottom">
@@ -853,7 +863,7 @@ function App() {
           </div>
 
           <div className="stat-card">
-            <strong>05</strong>
+            <strong>06</strong>
             <span>CREDENTIALS & MEMBERSHIPS</span>
           </div>
 
@@ -1039,24 +1049,56 @@ function App() {
                 rel="noopener noreferrer"
                 aria-label={`Open ${certificate.name}`}
               >
-                {certificate.image ? (
-                  <img
-                    src={`/certificates/${certificate.image}`}
-                    alt={`${certificate.name} certificate`}
-                    className="certificate-thumbnail"
-                    loading="eager"
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none";
-                    }}
-                  />
-                ) : (
-                  <div className="iei-certificate-preview">
-                    <span className="iei-seal">IEI</span>
-                    <strong>STUDENTS' CHAPTER</strong>
-                    <span>Certificate of Membership</span>
-                    <small>VALID UP TO 2028</small>
-                  </div>
-                )}
+                
+{certificate.image ? (
+  <img
+    src={`/certificates/${certificate.image}`}
+    alt={`${certificate.name} certificate`}
+    className="certificate-thumbnail"
+    loading="eager"
+    onError={(event) => {
+      event.currentTarget.style.display = "none";
+    }}
+  />
+) : certificate.membershipNumber ? (
+  <div className="iei-certificate-preview">
+    <span className="iei-seal">IEI</span>
+    <strong>STUDENTS' CHAPTER</strong>
+    <span>Certificate of Membership</span>
+    <small>VALID UP TO 2028</small>
+  </div>
+) : (
+  <div
+    style={{
+      width: "100%",
+      height: "100%",
+      minHeight: "150px",
+      padding: "18px",
+      boxSizing: "border-box",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: "12px",
+      textAlign: "center",
+      background: "linear-gradient(145deg, #f7f1e8, #e8dfd2)",
+      color: "#514638",
+    }}
+  >
+    <span style={{ fontSize: "10px", letterSpacing: "2px" }}>
+      {certificate.provider}
+    </span>
+
+    <strong style={{ fontSize: "19px" }}>
+      {certificate.name}
+    </strong>
+
+    <small style={{ fontSize: "9px", letterSpacing: "1px" }}>
+      PROFESSIONAL CREDENTIAL · {certificate.year}
+    </small>
+  </div>
+)}
+
               </a>
 
               {/* CERTIFICATE INFORMATION */}
